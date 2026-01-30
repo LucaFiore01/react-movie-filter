@@ -4,12 +4,12 @@ import './App.css'
 function App() {
   // Array dei film
   const movies = [
-    { title: 'Inception', genre: 'Fantascienza' },
-    { title: 'Il Padrino', genre: 'Thriller' },
-    { title: 'Titanic', genre: 'Romantico' },
-    { title: 'Batman', genre: 'Azione' },
-    { title: 'Interstellar', genre: 'Fantascienza' },
-    { title: 'Pulp Fiction', genre: 'Thriller' },
+    { title: 'Inception', genre: 'Fantascienza', rating: 8.8 },
+    { title: 'Il Padrino', genre: 'Thriller', rating: 9.2 },
+    { title: 'Titanic', genre: 'Romantico', rating: 7.8 },
+    { title: 'Batman', genre: 'Azione', rating: 8.4 },
+    { title: 'Interstellar', genre: 'Fantascienza', rating: 8.6 },
+    { title: 'Pulp Fiction', genre: 'Thriller', rating: 8.9 },
   ]
 
   // Estado per il genere selezionato
@@ -20,6 +20,9 @@ function App() {
 
   // State per i film filtrati
   const [filteredMovies, setFilteredMovies] = useState(movies)
+
+  // State per l'ordinamento
+  const [sortBy, setSortBy] = useState('title')
 
   // useEffect per filtrare i film quando cambia il genere o la ricerca
   useEffect(() => {
@@ -37,8 +40,17 @@ function App() {
       )
     }
 
+    // Ordina i film
+    if (sortBy === 'title') {
+      result = result.sort((a, b) => a.title.localeCompare(b.title))
+    } else if (sortBy === 'rating') {
+      result = result.sort((a, b) => b.rating - a.rating)
+    } else if (sortBy === 'rating-asc') {
+      result = result.sort((a, b) => a.rating - b.rating)
+    }
+
     setFilteredMovies(result)
-  }, [selectedGenre, searchTitle]) // Dipendenze: il filtro si attiva quando genere o titolo cambiano
+  }, [selectedGenre, searchTitle, sortBy]) // Dipendenze: il filtro si attiva quando genere, titolo o ordinamento cambiano
 
   // Estrae i generi unici dall'array dei film
   const uniqueGenres = [...new Set(movies.map(movie => movie.genre))]
@@ -76,6 +88,19 @@ function App() {
           />
         </div>
 
+        <div className="filter-group">
+          <label htmlFor="sort-select">Ordina per:</label>
+          <select
+            id="sort-select"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+          >
+            <option value="title">Titolo (A-Z)</option>
+            <option value="rating">Rating (Più alto)</option>
+            <option value="rating-asc">Rating (Più basso)</option>
+          </select>
+        </div>
+
         {(selectedGenre || searchTitle) && (
           <button
             className="reset-btn"
@@ -95,8 +120,13 @@ function App() {
           <ul className="movies-list">
             {filteredMovies.map((movie, index) => (
               <li key={index} className="movie-item">
-                <strong>{movie.title}</strong>
-                <span className="genre-badge">{movie.genre}</span>
+                <div className="movie-info">
+                  <strong>{movie.title}</strong>
+                  <span className="genre-badge">{movie.genre}</span>
+                </div>
+                <div className="movie-rating">
+                  <span className="rating-stars">⭐ {movie.rating}</span>
+                </div>
               </li>
             ))}
           </ul>

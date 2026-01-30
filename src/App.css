@@ -7,7 +7,7 @@
 
 h1 {
   text-align: center;
-  color: #333;
+  color: white;
 }
 
 .filter-section {
@@ -87,9 +87,26 @@ h1 {
   border-radius: 4px;
 }
 
-.movie-item strong {
-  color: #333;
+.movie-info {
+  display: flex;
+  gap: 10px;
+  align-items: center;
   flex: 1;
+}
+
+.movie-info strong {
+  color: #333;
+  min-width: 150px;
+}
+
+.movie-rating {
+  margin-left: 15px;
+}
+
+.rating-stars {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ff9800;
 }
 
 .genre-badge {
